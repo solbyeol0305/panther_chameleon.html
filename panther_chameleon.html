@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팬서 카멜레온</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100618;--surface:#180c28;--surface2:#201438;--accent:#d060f0;--accent2:#e8a0ff;--gold:#f8e040;--red:#f06040;--text:#e0c0f8;--muted:#805898;--border:#301848;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding-bottom:60px;}
+.hero{position:relative;height:260px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 65%,rgba(208,96,240,0.2) 0%,transparent 52%),radial-gradient(ellipse at 80% 20%,rgba(240,96,64,0.15) 0%,transparent 45%),linear-gradient(170deg,#200c38 0%,#100618 100%);}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 28px;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(208,96,240,0.1);border:1px solid rgba(208,96,240,0.3);color:var(--accent);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:12px;width:fit-content;}
+.hero-name{font-family:'Playfair Display',serif;font-size:34px;line-height:1.05;color:#fff;}
+.hero-name span{color:var(--accent);}
+.hero-sci{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:5px;}
+.hero-illo{position:absolute;right:16px;bottom:16px;font-size:100px;opacity:0.75;filter:drop-shadow(0 0 28px rgba(208,96,240,0.5));animation:breathe 5s ease-in-out infinite;z-index:1;}
+@keyframes breathe{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}}
+.body{padding:24px 20px 0;max-width:480px;margin:0 auto;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 6px;text-align:center;}
+.stat-val{font-family:'Playfair Display',serif;font-size:17px;color:var(--accent2);display:block;line-height:1;}
+.stat-key{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;display:block;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:12px;}
+.card-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.card-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.card p{font-size:13.5px;line-height:1.8;color:#b090d8;font-weight:300;}
+.origin{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--border);}
+.origin-flag{font-size:28px;}
+.origin-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.origin-val{font-size:13.5px;color:var(--text);}
+.habitat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.habitat-item{background:var(--surface2);border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;}
+.habitat-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.habitat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:2px;}
+.habitat-val{font-size:13px;color:var(--text);font-weight:400;}
+.diet-item{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.diet-item:last-child{margin-bottom:0;}
+.diet-icon{font-size:18px;flex-shrink:0;}
+.diet-label{font-size:13px;color:#b090d8;flex:1;}
+.bar-track{width:70px;height:5px;background:var(--border);border-radius:3px;flex-shrink:0;}
+.bar-fill{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{background:rgba(208,96,240,0.1);border:1px solid rgba(208,96,240,0.25);color:var(--accent2);font-size:11.5px;padding:5px 12px;border-radius:20px;}
+.funfact{border-left:3px solid var(--accent);background:linear-gradient(to right,rgba(208,96,240,0.08),transparent);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:12px;}
+.funfact-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:5px;}
+.funfact p{font-size:13px;color:#b090d8;line-height:1.75;font-weight:300;}
+.funfact p strong{color:var(--accent2);font-weight:400;}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="hero-bg"></div>
+<div class="hero-illo">🦎</div>
+<div class="hero-content">
+<div class="hero-tag">● Live Animal · 생물</div>
+<div class="hero-name">팬서 <span>카멜레온</span></div>
+<div class="hero-sci">Furcifer pardalis</div>
+</div>
+</div>
+<div class="body">
+<div class="stats">
+<div class="stat"><span class="stat-val">53cm</span><span class="stat-key">최대 전장</span></div>
+<div class="stat"><span class="stat-val">3~8년</span><span class="stat-key">수명</span></div>
+<div class="stat"><span class="stat-val">70%</span><span class="stat-key">야간 습도</span></div>
+<div class="stat"><span class="stat-val">32°C</span><span class="stat-key">바스킹</span></div>
+</div>
+<div class="origin"><div class="origin-flag">🌍</div><div><div class="origin-label">원산지 · Origin</div><div class="origin-val">마다가스카르 북부 해안 열대우림</div></div></div>
+<div class="card"><div class="card-title">소개</div><p>지구상 가장 화려한 색의 파충류 중 하나입니다. 서식 지역(로케일)에 따라 <strong>파랑·빨강·초록·노랑·주황</strong> 등 완전히 다른 색을 보이며, 수컷이 암컷보다 훨씬 선명합니다. 마다가스카르 북부에서만 서식합니다.</p></div>
+<div class="card"><div class="card-title">사육 환경</div>
+<div class="habitat-grid">
+<div class="habitat-item"><span class="habitat-icon">🌡</span><div><span class="habitat-label">주간 온도</span><span class="habitat-val">24~29°C</span></div></div>
+<div class="habitat-item"><span class="habitat-icon">☀️</span><div><span class="habitat-label">바스킹</span><span class="habitat-val">29~32°C</span></div></div>
+<div class="habitat-item"><span class="habitat-icon">💧</span><div><span class="habitat-label">야간 습도</span><span class="habitat-val">80~100%</span></div></div>
+<div class="habitat-item"><span class="habitat-icon">🌿</span><div><span class="habitat-label">비바리움</span><span class="habitat-val">메시 케이지 · 식물 필수</span></div></div>
+</div></div>
+<div class="card"><div class="card-title">먹이</div>
+<div class="diet-item"><span class="diet-icon">🦗</span><span class="diet-label">귀뚜라미 · 실크웜 · 혼웜</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+<div class="diet-item"><span class="diet-icon">🐛</span><span class="diet-label">두비아 로치 · 블랙솔저플라이</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></div>
+<div class="diet-item"><span class="diet-icon">🦴</span><span class="diet-label">칼슘·비타민 더스팅 필수</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+</div>
+<div class="card"><div class="card-title">특징</div><div class="tags"><span class="tag">🌈 로케일별 색상</span><span class="tag">🎨 색 변화</span><span class="tag">👁 독립 눈</span><span class="tag">🌳 수상생활</span><span class="tag">💧 드리퍼 필수</span><span class="tag">🤫 단독 사육</span></div></div>
+<div class="funfact"><div class="funfact-label">✦ 알고 계셨나요?</div><p>팬서 카멜레온 수컷의 색은 <strong>거의 무지개 전 색상</strong>을 포함합니다. 노시베(Nosy Be) 로케일은 파란색, 앙바냐(Ambanja)는 파랑+빨강, 앙비로베(Ambilobe)는 빨강+녹색이 대표적이에요!</p></div>
+</div>
+</body>
+</html>
